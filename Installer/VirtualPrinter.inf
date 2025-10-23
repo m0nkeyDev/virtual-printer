@@ -1,0 +1,43 @@
+; VirtualPrinter.inf
+; INF to register the virtual printer port monitor.
+
+[Version]
+Signature="$Windows NT$"
+Class=PrintMonitor
+ClassGUID={4D36E979-E325-11CE-BFC1-08002BE10318}
+Provider=%PROVIDER%
+DriverVer=10/18/2025,1.0.0.0
+CatalogFile=VirtualPrinter.cat
+
+[Manufacturer]
+%PROVIDER%=VirtualPrinterModels,NTamd64,NTx86
+
+[VirtualPrinterModels.NTamd64]
+"Virtual Printer Port" = Install,SW\{b135424a-342c-4886-9f5e-04843a4c4b4a}
+
+[VirtualPrinterModels.NTx86]
+"Virtual Printer Port" = Install,SW\{b135424a-342c-4886-9f5e-04843a4c4b4a}
+
+[Install]
+CopyFiles = MonitorFile
+AddReg = MonitorReg
+
+[MonitorFile]
+VirtualPrinterPortMonitor.dll
+
+[MonitorReg]
+HKLM,"SYSTEM\CurrentControlSet\Control\Print\Monitors\Virtual Printer Port",,0x00020000
+HKLM,"SYSTEM\CurrentControlSet\Control\Print\Monitors\Virtual Printer Port","Driver",0x00000000,"VirtualPrinterPortMonitor.dll"
+
+[DestinationDirs]
+DefaultDestDir = 66000 ; Print Monitor directory (SYSTEM32)
+
+[SourceDisksNames]
+1 = %DISKNAME%,,,
+
+[SourceDisksFiles]
+VirtualPrinterPortMonitor.dll = 1
+
+[Strings]
+PROVIDER = "Sample Virtual Printer"
+DISKNAME = "Virtual Printer Installation Media"
